@@ -2,7 +2,14 @@
 
 A mini social post app. Sign up, share a post with text, a photo or both, and see everyone's posts in one feed. Like and comment on posts, and the page updates right away without a reload.
 
-> Live demo: _coming soon_
+## Live demo
+
+| | URL |
+| - | --- |
+| **App (frontend, Vercel)** | https://tapfeed-pi.vercel.app |
+| **API (backend, Render)** | https://tapfeed-api.onrender.com/api/health |
+
+> **Note:** the backend runs on Render's free plan, which goes to sleep after 15 minutes without traffic. The first request after that can take about 50 seconds while the server wakes up; after that the app is fast.
 
 ## Features
 
@@ -223,11 +230,29 @@ Backend tests cover signup and login validation, the JWT middleware (missing, in
 - **Images go straight to Cloudinary.** Multer keeps the file in memory and streams it to Cloudinary. Nothing is written to the server's disk, which suits hosts like Render.
 - **One error format.** Every error goes through one handler and comes back as `{ message }`. Unexpected errors are logged, and their details are hidden in production.
 
+## Deployment
+
+The live demo is deployed from this repository:
+
+- **Database: MongoDB Atlas.** A free cluster; its connection string goes in `MONGO_URI`. Under Network Access, allow connections from anywhere (`0.0.0.0/0`), because Render's IP addresses change.
+- **Backend: Render web service.**
+  - Root directory `backend`, build command `npm install`, start command `npm start`.
+  - Set these environment variables: `MONGO_URI`, `JWT_SECRET`, `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`, `NODE_ENV=production`, and `CLIENT_URL=https://tapfeed-pi.vercel.app`.
+  - Render sets `PORT` itself.
+- **Frontend: Vercel project.**
+  - Root directory `frontend`, framework preset Vite.
+  - Set the environment variable `VITE_API_URL=https://tapfeed-api.onrender.com/api`. Vite builds it into the code, so redeploy after changing it.
+  - `frontend/vercel.json` sends every route to `index.html`, so refreshing `/login` or `/signup` works instead of showing a 404.
+
+With auto-deploy on (the default for both hosts), every push to `main` redeploys the frontend and the backend.
+
 ## Troubleshooting
 
-- **"Image uploads are not set up on the server yet"**: add your three Cloudinary values to `backend/.env` and restart the backend.
+- **"Image uploads are not set up on the server yet"**: add your three Cloudinary values to `backend/.env` and restart the backend. On Render, add them under **Environment**, then redeploy.
+- **The live app is slow or fails on its first request**: Render's free plan was asleep. Wait about 50 seconds and try again.
+- **404 when refreshing a page on Vercel**: `frontend/vercel.json` must be inside the folder Vercel uses as its root directory (`frontend`).
 - **MongoDB connection failed on Windows with `localhost`**: use `127.0.0.1` in `MONGO_URI`. A local MongoDB often listens on IPv4 only.
-- **CORS error in the browser**: `CLIENT_URL` in `backend/.env` must match the URL the frontend runs on exactly, with no trailing slash.
+- **CORS error in the browser**: `CLIENT_URL` (in `backend/.env`, or on Render) must match the URL the frontend runs on exactly, with no trailing slash. To allow several frontends, separate them with commas.
 - **Backend tests hang**: `tests/helpers.js` passes Node's `os` module to the MongoDB driver (`runtimeAdapters`). Driver 7.9 otherwise loads it with a dynamic `import()`, which Jest's sandbox doesn't support. Keep that option if you change the test setup.
 
 ## Screenshots
