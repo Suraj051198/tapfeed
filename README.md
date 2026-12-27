@@ -17,9 +17,15 @@ A mini social post app. Sign up, share a post with text, a photo or both, and se
 
 ![Login](docs/screenshots/login.png)
 
+<img width="1830" height="897" alt="image" src="https://github.com/user-attachments/assets/5a8b1c77-8fff-41bf-b77a-b22931af27c4" />
+
+
 **Feed** (a post with a photo uploaded to Cloudinary)
 
 ![Feed](docs/screenshots/feed.png)
+
+<img width="650" height="903" alt="image" src="https://github.com/user-attachments/assets/6c11f734-3b22-444b-b6b2-a6b0fe21a30e" />
+
 
 **Mobile**
 
