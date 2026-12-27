@@ -11,6 +11,20 @@ A mini social post app. Sign up, share a post with text, a photo or both, and se
 
 > **Note:** the backend runs on Render's free plan, which goes to sleep after 15 minutes without traffic. The first request after that can take about 50 seconds while the server wakes up; after that the app is fast.
 
+## Screenshots
+
+**Login**
+
+![Login](docs/screenshots/login.png)
+
+**Feed** (a post with a photo uploaded to Cloudinary)
+
+![Feed](docs/screenshots/feed.png)
+
+**Mobile**
+
+<img src="docs/screenshots/mobile.png" alt="Mobile" width="300">
+
 ## Features
 
 - **Accounts:** sign up and log in with email and password. Passwords are hashed with bcrypt, and sessions use JWT.
@@ -254,7 +268,3 @@ With auto-deploy on (the default for both hosts), every push to `main` redeploys
 - **MongoDB connection failed on Windows with `localhost`**: use `127.0.0.1` in `MONGO_URI`. A local MongoDB often listens on IPv4 only.
 - **CORS error in the browser**: `CLIENT_URL` (in `backend/.env`, or on Render) must match the URL the frontend runs on exactly, with no trailing slash. To allow several frontends, separate them with commas.
 - **Backend tests hang**: `tests/helpers.js` passes Node's `os` module to the MongoDB driver (`runtimeAdapters`). Driver 7.9 otherwise loads it with a dynamic `import()`, which Jest's sandbox doesn't support. Keep that option if you change the test setup.
-
-## Screenshots
-
-_To be added._
